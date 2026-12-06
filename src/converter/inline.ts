@@ -39,6 +39,7 @@ function mergeTypography(base: RunTypography, overlay: RunTypography): RunTypogr
     bold: overlay.bold !== undefined ? overlay.bold : base.bold,
     italics: overlay.italics !== undefined ? overlay.italics : base.italics,
     underline: overlay.underline !== undefined ? overlay.underline : base.underline,
+    strike: overlay.strike !== undefined ? overlay.strike : base.strike,
     allCaps: overlay.allCaps !== undefined ? overlay.allCaps : base.allCaps,
     characterSpacing: overlay.characterSpacing ?? base.characterSpacing,
     superScript: overlay.superScript ?? base.superScript,
@@ -61,6 +62,10 @@ function tagTypographyFlags(tag: string): RunTypography {
       return { italics: true };
     case "u":
       return { underline: true };
+    case "s":
+    case "del":
+    case "strike":
+      return { strike: true };
     case "sup":
       return { superScript: true };
     case "sub":
@@ -114,6 +119,7 @@ export function typographyToTextRunOptions(
   if (style.bold !== undefined) options.bold = style.bold;
   if (style.italics !== undefined) options.italics = style.italics;
   if (style.allCaps !== undefined) options.allCaps = style.allCaps;
+  if (style.strike !== undefined) options.strike = style.strike;
   if (style.characterSpacing) options.characterSpacing = style.characterSpacing;
   if (style.underline === true) {
     options.underline = {

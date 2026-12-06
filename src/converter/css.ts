@@ -991,8 +991,10 @@ export function cssToBlockTypography(css: ParsedCss): RunTypography {
     const tokens = css.textDecoration.split(/\s+/).filter(Boolean);
     if (tokens.includes("none")) {
       typography.underline = false;
-    } else if (tokens.includes("underline")) {
-      typography.underline = true;
+      typography.strike = false;
+    } else {
+      if (tokens.includes("underline")) typography.underline = true;
+      if (tokens.includes("line-through")) typography.strike = true;
     }
   }
   const letterSpacing =

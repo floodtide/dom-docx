@@ -152,6 +152,16 @@ const STANDARD_TEST_CASES: TestCase[] = [
     `,
   },
   {
+    name: "strikethrough",
+    description: "`<s>`, `<del>`, `<strike>` and CSS `text-decoration: line-through` → `w:strike`",
+    html: `
+      <p>Was <s>$99</s> now $79. <del>Removed clause</del> and <strike>old wording</strike>.</p>
+      <p><span style="text-decoration:line-through">CSS line-through</span>,
+        <s>struck <span style="text-decoration:none">not struck</span> struck</s>,
+        <u><s>underlined and struck</s></u>.</p>
+    `,
+  },
+  {
     name: "pre-code-block",
     description: "Fenced `<pre><code>` + inline `<code>`",
     html: `

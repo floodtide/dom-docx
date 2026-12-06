@@ -73,6 +73,8 @@ export interface RunTypography {
   bold?: boolean;
   italics?: boolean;
   underline?: boolean;
+  /** `<s>`/`<del>`/`<strike>` and CSS `text-decoration: line-through` → `w:strike`. */
+  strike?: boolean;
   /** Display-only uppercase (`w:caps`) — CSS `text-transform: uppercase`. */
   allCaps?: boolean;
   /** Extra tracking between characters in twips — CSS `letter-spacing`. */
