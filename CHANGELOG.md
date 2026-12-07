@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 1.0.8
+
+### Fixed
+
+- **Struck-through text came out as plain text.** `<s>`, `<del>`, `<strike>`, and `text-decoration: line-through` were dropped, so `Was <s>$99</s> now $79` read as current text in the docx. Those tags and `line-through` now set `RunTypography.strike`, written as `w:strike`. `text-decoration: none` clears it, so `<s>a <span style="text-decoration:none">b</span></s>` leaves `b` unstruck, and `line-through` can sit next to `underline`. Pull request [#18](https://github.com/floodtide/dom-docx/pull/18). Credit: [jayhemnani9910](https://github.com/jayhemnani9910).
+
+### Added
+
+- **Suite coverage for strikethrough.** New case `strikethrough` covers the three tags, CSS `line-through`, a `none` cancellation inside `<s>`, and a run that is both underlined and struck.
+
 ## 1.0.7
 
 Pull request [#17](https://github.com/floodtide/dom-docx/pull/17). Credit: [8xp4jtb47i5h](https://github.com/8xp4jtb47i5h).
